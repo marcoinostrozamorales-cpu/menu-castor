@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Madriguera del Castor</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#2f2217;
+color:white;
+}
+
+/* HERO */
+
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+background:
+linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.8)),
+url("fondo.png");
+background-size:cover;
+background-position:center;
+animation:fade 1s ease;
+}
+
+.hero img{
+width:150px;
+}
+
+.hero button{
+background:#c49a6c;
+border:none;
+padding:14px 30px;
+font-size:18px;
+border-radius:10px;
+cursor:pointer;
+margin-top:20px;
+}
+
+/* MENU */
+
+.menu{
+display:none;
+padding:20px;
+max-width:700px;
+margin:auto;
+text-align:center;
+animation:fade 0.5s;
+}
+
+.menu-top{
+display:flex;
+justify-content:space-between;
+margin-bottom:20px;
+}
+
+.back-btn{
+background:#c49a6c;
+border:none;
+padding:8px 14px;
+border-radius:6px;
+cursor:pointer;
+}
+
+.section{
+margin-top:35px;
+}
+
+.section h2{
+border-bottom:2px solid #c49a6c;
+display:inline-block;
+padding-bottom:5px;
+}
+
+.item{
+background:#5b3a21;
+margin:12px auto;
+padding:15px;
+border-radius:12px;
+max-width:500px;
+box-shadow:0 4px 10px rgba(0,0,0,0.5);
+animation:subir .4s;
+}
+
+.price{
+color:#ffd27f;
+font-weight:bold;
+}
+
+.controls button{
+background:#c49a6c;
+border:none;
+padding:6px 12px;
+margin:3px;
+border-radius:6px;
+cursor:pointer;
+}
+
+/* CARRITO BOTON */
+
+.cart-button{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#100B0A;
+width:60px;
+height:60px;
+border-radius:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:24px;
+cursor:pointer;
+box-shadow:0 5px 15px rgba(0,0,0,0.6);
+}
+
+.cart-button span{
+position:absolute;
+top:-5px;
+right:-5px;
+background:red;
+color:white;
+font-size:12px;
+padding:4px 7px;
+border-radius:50%;
+}
+
+/* PANEL CARRITO */
+
+.cart-panel{
+position:fixed;
+bottom:-400px;
+left:0;
+right:0;
+background:#1e140c;
+padding:20px;
+border-radius:15px 15px 0 0;
+transition:.4s;
+}
+
+.cart-panel.active{
+bottom:0;
+}
+
+.cart-items{
+max-height:150px;
+overflow:auto;
+}
+
+.close-cart{
+background:#c49a6c;
+border:none;
+padding:6px 10px;
+border-radius:6px;
+cursor:pointer;
+float:right;
+}
+
+.total{
+color:#ffd27f;
+font-weight:bold;
+margin-top:8px;
+}
+
+.whatsapp{
+display:inline-block;
+margin-top:10px;
+background:#25D366;
+padding:10px 20px;
+border-radius:8px;
+text-decoration:none;
+color:white;
+font-weight:bold;
+cursor:pointer;
+}
+
+/* INSTAGRAM */
+
+.instagram{
+position:fixed;
+top:20px;
+right:20px;
+width:45px;
+height:45px;
+background:#E1306C;
+border-radius:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+box-shadow:0 4px 10px rgba(0,0,0,0.6);
+}
+
+.instagram img{
+width:24px;
+}
+
+/* ANIMACIONES */
+
+@keyframes fade{
+from{opacity:0}
+to{opacity:1}
+}
+
+@keyframes subir{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- INSTAGRAM -->
+
+<a class="instagram" href="https://instagram.com/TUUSUARIO" target="_blank">
+<img src="instagram.png">
+</a>
+
+<!-- INICIO -->
+
+<div class="hero">
+
+<img src="logo.png">
+
+<h1>La Madriguera del Castor</h1>
+
+<p>Comida rápida con un toque rustico</p>
+
+<button onclick="abrirMenu()">Ver menú</button>
+
+</div>
+
+<!-- MENU -->
+
+<div class="menu" id="menu">
+
+<div class="menu-top">
+<button class="back-btn" onclick="volverInicio()">⬅ Inicio</button>
+</div>
+
+<!-- COMIDA -->
+
+<div class="section">
+<h2>🍔 Comida</h2>
+
+<div class="item">
+<h3>Hamburguesa Castor</h3>
+<div class="price">$4000</div>
+<div class="controls">
+<button onclick="agregar('Hamburguesa Castor',4000)">+</button>
+<button onclick="quitar('Hamburguesa Castor',4000)">-</button>
+</div>
+</div>
+
+<div class="item">
+<h3>Completo Madriguera</h3>
+<div class="price">$3500</div>
+<div class="controls">
+<button onclick="agregar('Completo Madriguera',3500)">+</button>
+<button onclick="quitar('Completo Madriguera',3500)">-</button>
+</div>
+</div>
+
+<div class="item">
+<h3>Churrasco Castor</h3>
+<div class="price">$4500</div>
+<div class="controls">
+<button onclick="agregar('Churrasco Castor',4500)">+</button>
+<button onclick="quitar('Churrasco Castor',4500)">-</button>
+</div>
+</div>
+
+</div>
+
+<!-- COMBOS -->
+
+<div class="section">
+<h2>🍟 Combos</h2>
+
+<div class="item">
+<h3>Combo Castor</h3>
+<div class="price">$5500</div>
+<div class="controls">
+<button onclick="agregar('Combo Castor',5500)">+</button>
+<button onclick="quitar('Combo Castor',5500)">-</button>
+</div>
+</div>
+
+<div class="item">
+<h3>Combo Gigante</h3>
+<div class="price">$6500</div>
+<div class="controls">
+<button onclick="agregar('Combo Gigante',6500)">+</button>
+<button onclick="quitar('Combo Gigante',6500)">-</button>
+</div>
+</div>
+
+</div>
+
+<!-- BEBIDAS -->
+
+<div class="section">
+<h2>🥤 Bebidas</h2>
+
+<div class="item">
+<h3>Bebida Lata</h3>
+<div class="price">$1500</div>
+<div class="controls">
+<button onclick="agregar('Bebida Lata',1500)">+</button>
+<button onclick="quitar('Bebida Lata',1500)">-</button>
+</div>
+</div>
+
+<div class="item">
+<h3>Bebida 1.5L</h3>
+<div class="price">$3000</div>
+<div class="controls">
+<button onclick="agregar('Bebida 1.5L',3000)">+</button>
+<button onclick="quitar('Bebida 1.5L',3000)">-</button>
+</div>
+</div>
+
+</div>
+
+</div>
+
+<!-- BOTON CARRITO -->
+
+<div class="cart-button" onclick="toggleCart()">
+🛒
+<span id="contador">0</span>
+</div>
+
+<!-- PANEL CARRITO -->
+
+<div class="cart-panel" id="cartPanel">
+
+<button class="close-cart" onclick="toggleCart()">Cerrar</button>
+
+<h3>🛒 Tu pedido</h3>
+
+<div class="cart-items" id="lista"></div>
+
+<div class="total" id="total">Total: $0</div>
+
+<a class="whatsapp" onclick="enviarPedido()">Pedir por WhatsApp</a>
+
+</div>
+
+<script>
+
+let carrito={}
+let total=0
+let contador=0
+
+function abrirMenu(){
+document.querySelector(".hero").style.display="none"
+document.querySelector(".menu").style.display="block"
+}
+
+function volverInicio(){
+document.querySelector(".hero").style.display="flex"
+document.querySelector(".menu").style.display="none"
+}
+
+function agregar(nombre,precio){
+
+if(!carrito[nombre]) carrito[nombre]={cantidad:0,precio:precio}
+
+carrito[nombre].cantidad++
+total+=precio
+
+actualizar()
+
+}
+
+function quitar(nombre,precio){
+
+if(carrito[nombre] && carrito[nombre].cantidad>0){
+
+carrito[nombre].cantidad--
+total-=precio
+
+if(carrito[nombre].cantidad==0) delete carrito[nombre]
+
+actualizar()
+
+}
+
+}
+
+function actualizar(){
+
+let lista=document.getElementById("lista")
+lista.innerHTML=""
+
+contador=0
+
+for(let item in carrito){
+
+lista.innerHTML+=carrito[item].cantidad+" x "+item+"<br>"
+contador+=carrito[item].cantidad
+
+}
+
+document.getElementById("contador").innerText=contador
+document.getElementById("total").innerText="Total: $"+total
+
+}
+
+function toggleCart(){
+
+let panel=document.getElementById("cartPanel")
+panel.classList.toggle("active")
+
+}
+
+function enviarPedido(){
+
+let mensaje="Hola! quiero pedir:%0A"
+
+for(let item in carrito){
+
+mensaje+=carrito[item].cantidad+" x "+item+"%0A"
+
+}
+
+mensaje+="%0ATotal: $"+total
+
+let telefono="56912345678"
+
+window.open("https://wa.me/"+telefono+"?text="+mensaje)
+
+}
+
+</script>
+
+</body>
+</html>
